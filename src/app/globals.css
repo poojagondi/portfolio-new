@@ -1,26 +1,678 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0a0a;
+  --fg: #f1f1ea;
+  --border: #f1f1ea;
+  --selected-bg: #f1f1ea;
+  --selected-fg: #0a0a0a;
+  --comment: #2eb8c4;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.045), transparent 40%),
+    linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+  color: var(--fg);
+  font-family: "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace;
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root-only-page {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.root-only-screen {
+  max-width: 980px;
+  width: 100%;
+}
+
+.root-only-title {
+  color: #d9d2bf;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-size: clamp(1.08rem, 1.25vw, 1.34rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0 0 42px;
+  text-align: center;
+}
+
+.root-only-box {
+  background: #000;
+  border: 2px solid #d9d2bf;
+  box-shadow: none;
+  min-height: 318px;
+  padding: 12px 0 0;
+}
+
+.root-only-options {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+}
+
+.root-only-option {
+  align-items: baseline;
+  color: #d9d2bf;
+  display: grid;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-size: clamp(1.05rem, 1.22vw, 1.28rem);
+  font-weight: 500;
+  grid-template-columns: 13px minmax(0, 1fr);
+  line-height: 1;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.root-only-marker {
+  display: inline-block;
+  min-width: 9px;
+}
+
+.root-only-option.selected {
+  background: #d9d2bf;
+  color: #050505;
+}
+
+.root-only-option:hover {
+  background: #d9d2bf;
+  color: #050505;
+}
+
+.root-only-option.static {
+  cursor: default;
+}
+
+.root-only-help {
+  color: #d9d2bf;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-size: clamp(0.92rem, 1.02vw, 1rem);
+  font-weight: 500;
+  line-height: 1.14;
+  margin: 40px 60px 0;
+  max-width: 700px;
+}
+
+.root-only-help p {
+  margin: 0;
+}
+
+.grub-page {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.root-menu-page {
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+.grub-page.booting .grub-screen {
+  opacity: 0.7;
+  transform: scale(0.995);
+}
+
+.grub-page.booted .grub-screen {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.grub-screen {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.root-menu-screen {
+  max-width: 1140px;
+}
+
+.grub-title {
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  letter-spacing: 0.02em;
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.root-menu-screen .grub-title {
+  font-size: clamp(1.15rem, 1.55vw, 1.5rem);
+  letter-spacing: 0;
+  margin-bottom: 18px;
+}
+
+.grub-menu {
+  border: 3px solid var(--border);
+  min-height: 500px;
+  padding: 12px 0 0;
+}
+
+.root-grub-menu {
+  min-height: 360px;
+  padding: 12px 0 0;
+}
+
+.grub-option {
+  display: block;
+  font-size: clamp(1.18rem, 1.65vw, 1.8rem);
+  line-height: 1.25;
+  padding: 3px 18px;
+  position: relative;
+  white-space: pre-wrap;
+}
+
+.grub-option.selected {
+  background: var(--selected-bg);
+  color: var(--selected-fg);
+}
+
+.grub-option:hover {
+  animation: grub-glitch 320ms steps(2, end) 1;
+  background: var(--selected-bg);
+  color: var(--selected-fg);
+}
+
+.grub-option.selected {
+  animation: selected-pulse 1.2s steps(2, end) infinite;
+}
+
+.root-grub-menu .grub-option {
+  font-size: clamp(1.2rem, 1.55vw, 1.6rem);
+  line-height: 1.08;
+  padding: 1px 10px;
+  white-space: nowrap;
+}
+
+.root-grub-menu .grub-option.selected {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.grub-help,
+.grub-content {
+  font-size: clamp(1.08rem, 1.45vw, 1.55rem);
+  line-height: 1.25;
+  margin: 38px 70px 0;
+}
+
+.root-grub-help {
+  font-size: clamp(1rem, 1.35vw, 1.28rem);
+  margin: 34px 64px 0;
+  max-width: 760px;
+}
+
+.grub-help p,
+.grub-content p {
+  margin: 0 0 6px;
+}
+
+.content-title {
+  margin-bottom: 16px;
+}
+
+.content-link {
+  margin-top: 22px;
+}
+
+.transition-overlay {
+  background: #000;
+  inset: 0;
+  position: fixed;
+  z-index: 999;
+}
+
+.transition-screen {
+  color: #f4f4f4;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-size: clamp(0.9rem, 0.96vw, 1rem);
+  font-weight: 700;
+  inset: 0;
+  padding: 18px 16px;
+  position: absolute;
+}
+
+.transition-screen p {
+  margin: 0 0 6px;
+  opacity: 1;
+  white-space: pre-wrap;
+}
+
+.transition-status {
+  color: #70d268;
+}
+
+.transition-back {
+  background: transparent;
+  border: 0;
+  color: #d9d2bf;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-size: clamp(0.84rem, 0.92vw, 0.94rem);
+  margin-top: 28px;
+  padding: 0;
+}
+
+.transition-back:hover,
+.transition-back:focus-visible {
+  color: #ffffff;
+  outline: none;
+  text-decoration: underline;
+}
+
+.bios-overlay {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 0;
+  position: fixed;
+  z-index: 1000;
+}
+
+.bios-screen {
+  background: #c4c4c4;
+  border: 0;
+  box-shadow: none;
+  color: #111111;
+  display: flex;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  flex-direction: column;
+  height: 100vh;
+  max-width: none;
+  width: 100vw;
+}
+
+.bios-topbar {
+  align-items: stretch;
+  background: #0019c8;
+  display: flex;
+  min-height: 34px;
+  padding-left: 8px;
+}
+
+.bios-tab {
+  align-items: center;
+  color: #f0e9c8;
+  display: inline-flex;
+  font-size: clamp(1.04rem, 1.2vw, 1.32rem);
+  font-weight: 700;
+  justify-content: center;
+  min-width: 108px;
+}
+
+.bios-tab.selected {
+  background: #c4c4c4;
+  color: #111111;
+}
+
+.bios-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 2.15fr) minmax(260px, 1fr);
+  min-height: 0;
+}
+
+.bios-left {
+  border-right: 2px solid #111111;
+  padding: 22px 34px 12px;
+}
+
+.bios-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.bios-help-title {
+  border-bottom: 2px solid #111111;
+  font-size: clamp(1.02rem, 1.14vw, 1.24rem);
+  font-weight: 700;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.bios-help-body {
+  font-size: clamp(1.02rem, 1.12vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 20px 16px;
+}
+
+.bios-help-body p {
+  margin: 0 0 8px;
+}
+
+.bios-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bios-menu-item {
+  color: #1b2ea8;
+  display: block;
+  font-size: clamp(1.12rem, 1.28vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.05;
+  padding: 1px 0;
+}
+
+.bios-menu-item.selected {
+  color: #ffffff;
+}
+
+.bios-row {
+  color: #1b2ea8;
+  display: grid;
+  font-size: clamp(0.98rem, 1.1vw, 1.24rem);
+  font-weight: 700;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(180px, 1fr);
+  margin-bottom: 8px;
+}
+
+.bios-row span:last-child {
+  color: #111111;
+}
+
+.bios-link span:first-child {
+  color: #1b2ea8;
+}
+
+.bios-link span:last-child {
+  color: #1b2ea8;
+}
+
+.bios-spacer {
+  height: 26px;
+}
+
+.bios-footer {
+  background: #58d7eb;
+  display: grid;
+  gap: 6px 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: auto;
+  padding: 10px 14px;
+}
+
+.bios-footer span {
+  color: #111111;
+  font-size: clamp(0.98rem, 1.08vw, 1.14rem);
+  font-weight: 700;
+}
+
+.oem-splash-overlay {
+  background: #000;
+  inset: 0;
+  position: fixed;
+  z-index: 1001;
+}
+
+.oem-splash-screen {
+  align-items: center;
+  color: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  height: 100vh;
+  justify-content: center;
+  padding: 24px;
+  width: 100vw;
+}
+
+.oem-logo-ring {
+  align-items: center;
+  border: 6px solid #f0f6ff;
+  border-radius: 999px;
+  display: flex;
+  height: 170px;
+  justify-content: center;
+  margin-bottom: 26px;
+  width: 170px;
+}
+
+.oem-logo-text {
+  color: #f0f6ff;
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.oem-splash-caption {
+  font-size: 1rem;
+  margin: 0 0 18px;
+}
+
+.oem-progress {
+  background: #111111;
+  border: 1px solid #444444;
+  height: 10px;
+  overflow: hidden;
+  position: relative;
+  width: min(360px, 82vw);
+}
+
+.oem-progress-bar {
+  animation: oem-progress 1.3s ease-in-out infinite;
+  background: linear-gradient(90deg, #0b6bd3 0%, #49a8ff 100%);
+  display: block;
+  height: 100%;
+  position: absolute;
+  width: 38%;
+}
+
+.oem-splash-hint {
+  color: #aeb7c3;
+  font-size: 0.9rem;
+  margin: 18px 0 0;
+}
+
+.nano-shell {
+  margin-top: 30px;
+}
+
+.bootlog-window,
+.nano-window {
+  border: 3px solid var(--border);
+  margin: 0 0 26px;
+}
+
+.bootlog-screen {
+  min-height: 360px;
+  padding: 18px 18px 12px;
+}
+
+.bootlog-screen p {
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+}
+
+.bootlog-screen p::before {
+  color: #7bd77d;
+  content: "";
+}
+
+.nano-topbar {
+  background: var(--fg);
+  color: var(--bg);
+  display: flex;
+  font-size: clamp(0.92rem, 1.2vw, 1.2rem);
+  justify-content: space-between;
+  padding: 6px 12px;
+}
+
+.nano-editor {
+  min-height: 360px;
+  padding: 14px 14px 8px;
+}
+
+.nano-comment {
+  color: var(--comment);
+  font-size: clamp(1rem, 1.3vw, 1.26rem);
+  margin: 0 0 4px;
+}
+
+.nano-lines {
+  margin-top: 22px;
+}
+
+.nano-lines p {
+  font-size: clamp(1rem, 1.4vw, 1.32rem);
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+}
+
+.nano-footer {
+  display: grid;
+  gap: 6px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 14px;
+}
+
+.nano-footer span {
+  font-size: clamp(0.86rem, 1vw, 1.02rem);
+}
+
+.cursor {
+  animation: cursor-blink 1s steps(1, end) infinite;
+  display: inline-block;
+  margin-left: 4px;
+}
+
+@keyframes boot-fade {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes oem-progress {
+  0% {
+    left: -40%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .root-only-page {
+    padding: 20px 16px;
+  }
+
+  .root-only-title {
+    margin-bottom: 18px;
+  }
+
+  .root-only-box {
+    min-height: 240px;
+  }
+
+  .root-only-option {
+    font-size: 1rem;
+    grid-template-columns: 14px minmax(0, 1fr);
+    padding: 3px 8px;
+    white-space: normal;
+  }
+
+  .root-only-help {
+    font-size: 0.95rem;
+    margin: 24px 12px 0;
+  }
+
+  .grub-page {
+    padding: 16px;
+  }
+
+  .grub-title {
+    margin-bottom: 24px;
+  }
+
+  .grub-menu {
+    min-height: 0;
+  }
+
+  .root-grub-menu {
+    min-height: 280px;
+  }
+
+  .grub-option {
+    font-size: 0.95rem;
+    padding: 5px 12px;
+  }
+
+  .root-grub-menu .grub-option {
+    font-size: 1rem;
+    padding: 4px 12px;
+  }
+
+  .grub-help,
+  .grub-content {
+    font-size: 0.95rem;
+    margin: 22px 12px 0;
+  }
+
+  .root-grub-help {
+    margin: 24px 12px 0;
+  }
+
+  .nano-topbar {
+    font-size: 0.86rem;
+    gap: 8px;
+  }
+
+  .nano-editor {
+    min-height: 300px;
+  }
+
+  .bootlog-screen {
+    min-height: 260px;
+  }
+
+  .nano-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
